@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.nfcattendance.core.StatusAndSyncTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:38:48" hostname="runnervm5g69j" time="0.101">
+  <properties/>
+  <testcase name="20 incomplete session shows the note and no invented time" classname="com.nfcattendance.core.StatusAndSyncTest" time="0.067"/>
+  <testcase name="14 status A no activity" classname="com.nfcattendance.core.StatusAndSyncTest" time="0.002"/>
+  <testcase name="29 identical server result is not a conflict" classname="com.nfcattendance.core.StatusAndSyncTest" time="0.003"/>
+  <testcase name="31 server rejection removes the optimistic local session and records a conflict" classname="com.nfcattendance.core.StatusAndSyncTest" time="0.008"/>
+  <testcase name="31 server check-out instead of local check-in" classname="com.nfcattendance.core.StatusAndSyncTest" time="0.0"/>
+  <testcase name="16 status C with multiple sessions" classname="com.nfcattendance.core.StatusAndSyncTest" time="0.015"/>
+  <testcase name="14 status B checked in" classname="com.nfcattendance.core.StatusAndSyncTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -8,18 +8,18 @@ Date of test run: 6 December 2026. This report separates the test levels require
 |---|---|---|---|
 | Database tests (business rules in SQL) | PostgreSQL 16.15 + `supabase/tests/run_tests.sh` | Yes | **133 of 133 assertions passed** (7 files) |
 | Backend security tests (RLS, privileges, roles) | Same suite, file `70_security_rls.sql` | Yes | **27 of 27 passed** (included in the 133) |
-| Unit tests: shared Android business rules (`android/core`) | JUnit 4 on JVM 21 | Yes | **27 of 27 passed** |
+| Unit tests: shared Android business rules (`android/core`) | JUnit 4 (locally on JVM 21 and again in CI on JDK 17) | Yes | **27 of 27 passed** |
 | Unit tests: web dashboard (time handling, reports, CSV) | Vitest, run with `TZ=America/New_York` to prove zone independence | Yes | **16 of 16 passed** |
 | Web production build | `tsc -b && vite build` | Yes | **Succeeded** |
-| Android integration tests (Room + SyncQueue + sync against a fake Supabase server) | Robolectric + MockWebServer, `OfflineSyncTest` (10 tests) | **Not yet executed** | Written. Runs in the CI pipeline; see "Android build" below |
-| Android APK build | Gradle / AGP 8.7.3 | **Not yet executed** | See "Android build" below |
+| Android integration tests (Room + SyncQueue + sync against a fake Supabase server) | Robolectric (Android 14 / API 34 runtime) + MockWebServer, `OfflineSyncTest` | Yes (GitHub Actions) | **10 of 10 passed** |
+| Android APK build | Gradle 8.11.1 / AGP 8.7.3, compileSdk 35 | Yes (GitHub Actions) | **Debug APK and unsigned release APK built** |
 | Android emulator tests | - | **No** | The emulator has no NFC hardware; the UI was not run on an emulator |
 | Physical NFC hardware tests (S23 Ultra + NTAG215) | - | **No** | No device or tags available. Checklist below |
 | End-to-end against a live Supabase project | - | **No** | No Supabase project was created (client-owned). Checklist below |
 
 ### Android build
 
-The development environment could not download the Android Gradle plugin and AndroidX libraries (Google's Maven repository was not reachable from it). The Android application code has therefore not been compiled in this environment. The repository contains a CI pipeline (`.github/workflows/ci.yml`) that runs the database tests, the web tests and build, the Android unit and Robolectric tests and builds the debug and release APKs on GitHub Actions. If an APK is included in the delivery, it was produced by that pipeline, and the result of that run is recorded in the section "CI run" at the end of this report.
+The development environment could not reach Google's Maven repository, so the Android app was compiled, tested and packaged by the CI pipeline (`.github/workflows/ci.yml`) on GitHub Actions. The APK in the delivery is the debug APK produced by that run (see "CI run" below). It has not been installed on a device.
 
 ## Coverage of the required scenarios
 
@@ -61,7 +61,7 @@ The development environment could not download the Android Gradle plugin and And
 | 34 | DST transitions (60 and 120 minute sessions, 23/25 hour days) | 60 | core | time |
 | 35 | Midnight | 60 | core | time |
 
-Robolectric column: written in `android/app/src/test/.../OfflineSyncTest.kt`; executed only if the CI run below says so.
+Robolectric column: `android/app/src/test/.../OfflineSyncTest.kt`, executed in CI (10 of 10 passed). Robolectric runs real Room/SQLite and Android framework code on the JVM, but it is not an emulator or a physical device.
 
 ## Physical NFC hardware test checklist (to be performed by the client)
 
@@ -116,4 +116,12 @@ cd android && ./gradlew :core:test :app:testDebugUnitTest :app:assembleDebug
 
 ## CI run
 
-Not executed yet at the time of writing.
+GitHub Actions run of 6 December 2026, source commit `75a688f`, all three jobs successful:
+
+| Job | Result |
+|---|---|
+| Database tests (PostgreSQL 16 service container) | Passed: 133 assertions |
+| Web dashboard: `npm ci`, Vitest, production build | Passed: 16 tests, build succeeded |
+| Android: `:core:test :app:testDebugUnitTest :app:assembleDebug :app:assembleRelease` | Passed: core 27 tests, app 10 tests; `app-debug.apk` (18.2 MB) and `app-release-unsigned.apk` built |
+
+JUnit XML results of this run are in `docs/test-evidence/ci/`. The first CI run failed in a setup step (installing extra Android SDK packages); this was fixed by using the runner's preinstalled SDK, without changing any application code.
