@@ -50,6 +50,8 @@ jobs:
   android:
     name: Android (unit tests and APK)
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     defaults:
       run:
         working-directory: android
@@ -82,3 +84,19 @@ jobs:
           path: |
             android/app/build/outputs/apk/debug/*.apk
             android/app/build/outputs/apk/release/*.apk
+      - name: Publish APK and test reports to the ci-output branch
+        if: github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p /tmp/out/test-results
+          cp app/build/outputs/apk/debug/*.apk /tmp/out/
+          cp app/build/outputs/apk/release/*.apk /tmp/out/ || true
+          cp -r core/build/test-results/test /tmp/out/test-results/core
+          cp -r app/build/test-results/testDebugUnitTest /tmp/out/test-results/app
+          echo "${GITHUB_SHA}" > /tmp/out/SOURCE_COMMIT.txt
+          cd /tmp/out
+          git init -q -b ci-output
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "CI output for ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" ci-output
