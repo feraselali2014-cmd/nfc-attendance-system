@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.nfcattendance.core.TimeAndTagTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:46:17" hostname="runnervm5g69j" time="0.08">
+  <properties/>
+  <testcase name="NTAG215 UID conversion and normalisation" classname="com.nfcattendance.core.TimeAndTagTest" time="0.01"/>
+  <testcase name="34 DST spring forward" classname="com.nfcattendance.core.TimeAndTagTest" time="0.0"/>
+  <testcase name="English date formatting" classname="com.nfcattendance.core.TimeAndTagTest" time="0.061"/>
+  <testcase name="35 midnight belongs to the local day" classname="com.nfcattendance.core.TimeAndTagTest" time="0.0"/>
+  <testcase name="34 DST fall back" classname="com.nfcattendance.core.TimeAndTagTest" time="0.001"/>
+  <testcase name="33 Europe Amsterdam is the default zone" classname="com.nfcattendance.core.TimeAndTagTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

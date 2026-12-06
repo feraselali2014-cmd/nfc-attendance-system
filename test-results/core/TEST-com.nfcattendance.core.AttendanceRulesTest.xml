@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.nfcattendance.core.AttendanceRulesTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-06T23:46:17" hostname="runnervm5g69j" time="0.013">
+  <properties/>
+  <testcase name="25 explicit check-out without open session is rejected" classname="com.nfcattendance.core.AttendanceRulesTest" time="0.006"/>
+  <testcase name="01 first scan registers CHECK_IN" classname="com.nfcattendance.core.AttendanceRulesTest" time="0.001"/>
+  <testcase name="03 second scan at exactly 5 minutes registers CHECK_OUT" classname="com.nfcattendance.core.AttendanceRulesTest" time="0.001"/>
+  <testcase name="18 exact missing check-out note" classname="com.nfcattendance.core.AttendanceRulesTest" time="0.0"/>
+  <testcase name="17 session just inside the limit is not flagged" classname="com.nfcattendance.core.AttendanceRulesTest" time="0.0"/>
+  <testcase name="25 explicit check-out too early is ignored" classname="com.nfcattendance.core.AttendanceRulesTest" time="0.001"/>
+  <testcase name="31 out of order scan is rejected" classname="com.nfcattendance.core.AttendanceRulesTest" time="0.0"/>
+  <testcase name="08 explicit check-in while open is rejected" classname="com.nfcattendance.core.AttendanceRulesTest" time="0.0"/>
+  <testcase name="02 second scan before 5 minutes is ignored" classname="com.nfcattendance.core.AttendanceRulesTest" time="0.0"/>
+  <testcase name="19 incomplete sessions have no worked minutes" classname="com.nfcattendance.core.AttendanceRulesTest" time="0.001"/>
+  <testcase name="17 stale open session is flagged and the scan starts a new session" classname="com.nfcattendance.core.AttendanceRulesTest" time="0.0"/>
+  <testcase name="05 scan after check-out starts a new session" classname="com.nfcattendance.core.AttendanceRulesTest" time="0.0"/>
+  <testcase name="06 configurable interval" classname="com.nfcattendance.core.AttendanceRulesTest" time="0.0"/>
+  <testcase name="04 second scan after 5 minutes registers CHECK_OUT" classname="com.nfcattendance.core.AttendanceRulesTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
