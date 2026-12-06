@@ -1,0 +1,25 @@
+
+ RUN  v2.1.9 /root/nfc-attendance-system/web
+
+ ✓ src/lib/csv.test.ts > CSV export > escapes quotes, commas and new lines and adds a BOM
+ ✓ src/lib/csv.test.ts > CSV export > neutralises spreadsheet formulas
+ ✓ src/lib/csv.test.ts > CSV export > renders empty values for null
+ ✓ src/lib/time.test.ts > Europe/Amsterdam time handling > 33 formats HH:mm in Amsterdam regardless of browser zone
+ ✓ src/lib/time.test.ts > Europe/Amsterdam time handling > formats English dates
+ ✓ src/lib/time.test.ts > Europe/Amsterdam time handling > 34 converts local time to UTC across DST start
+ ✓ src/lib/time.test.ts > Europe/Amsterdam time handling > 34 converts local time to UTC across DST end
+ ✓ src/lib/time.test.ts > Europe/Amsterdam time handling > 34 day ranges are 23 and 25 hours on DST days
+ ✓ src/lib/time.test.ts > Europe/Amsterdam time handling > 35 midnight boundary uses the local date
+ ✓ src/lib/time.test.ts > Europe/Amsterdam time handling > round-trips datetime-local input values
+ ✓ src/lib/time.test.ts > Europe/Amsterdam time handling > calendar helpers
+ ✓ src/lib/reports.test.ts > reports > 19 incomplete sessions have no worked time
+ ✓ src/lib/reports.test.ts > reports > 06 multiple sessions per day are summed
+ ✓ src/lib/reports.test.ts > reports > 20 incomplete sessions appear in the report with the exact note
+ ✓ src/lib/reports.test.ts > reports > 22 corrected sessions keep the original note and are marked as corrected
+ ✓ src/lib/reports.test.ts > reports > rows use HH:mm local times
+
+ Test Files  3 passed (3)
+      Tests  16 passed (16)
+   Start at  18:04:52
+   Duration  306ms (transform 146ms, setup 0ms, collect 205ms, tests 58ms, environment 0ms, prepare 141ms)
+

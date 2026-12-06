@@ -1,0 +1,14 @@
+# Build output
+**/build/
+**/.gradle/
+web/node_modules/
+web/dist/
+# Local configuration and secrets
+android/local.properties
+**/.env
+**/.env.local
+*.jks
+*.keystore
+.idea/
+*.iml
+.DS_Store

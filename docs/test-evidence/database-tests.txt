@@ -1,0 +1,147 @@
+psql:/root/nfc-attendance-system/supabase/tests/00_local_supabase_stub.sql:18: WARNING:  wal_level is insufficient to publish logical changes
+HINT:  Set wal_level to "logical" before creating subscriptions.
+Applying migration 20261206000100_schema.sql
+Applying migration 20261206000200_functions.sql
+Applying migration 20261206000300_security.sql
+== 10_attendance_state_machine.sql: 21 passed
+   PASS: 01 first scan registers CHECK_IN (UID with separators and lowercase is normalised)
+   PASS: 02 scan at 4m59s is ignored
+   PASS: 02 ignored scan creates no attendance event
+   PASS: 02 ignored scan returns an explanatory English message
+   PASS: 03 scan at exactly 5 minutes registers CHECK_OUT
+   PASS: 05 scan after check-out starts a new session
+   PASS: 04 scan after more than 5 minutes registers CHECK_OUT
+   PASS: 06 two completed sessions exist for the same day
+   PASS: 07 resending the same event ID is recognised as a duplicate
+   PASS: 07 duplicate submission does not create another event
+   PASS: 08 database rejects two open sessions for one employee
+   PASS: 08 second scan within the interval does not open another session
+   PASS: 08 exactly one open session for the employee
+   PASS: 09 unknown tag is rejected
+   PASS: 09 unknown tag does not create an employee
+   PASS: 09 unknown tag is reported for administrators
+   PASS: 09 unknown tag creates no attendance event
+   PASS: 06b interval setting of 10 minutes ignores a scan after 7 minutes
+   PASS: 06b interval setting of 10 minutes allows check-out after 10 minutes
+   PASS: 31 late scan older than the latest event is not applied
+   PASS: 31 late scan is preserved in the submission ledger for review (never silently discarded)
+== 20_employees_and_reactivation.sql: 24 passed
+   PASS: create employee normalises whitespace
+   PASS: employee ID must be unique (case-insensitive)
+   PASS: employee ID format is validated
+   PASS: full name length is validated
+   PASS: 11 employee deactivated
+   PASS: 11 deactivation is audited
+   PASS: 10 employee activated
+   PASS: 10 activation is audited
+   PASS: 13 archiving keeps attendance history
+   PASS: 13 clients cannot delete attendance sessions
+   PASS: 13 even the database owner cannot delete attendance history (trigger)
+   PASS: 13 employees cannot be deleted
+   PASS: archived employee scan is rejected
+   PASS: 12 temporarily inactive employee is reactivated by scanning
+   PASS: 12 employee status is ACTIVE again
+   PASS: 12 reactivation is recorded in the audit log
+   PASS: 12 the scan also registered a check-in
+   PASS: a tag cannot be assigned to two employees
+   PASS: tag replacement assigns the new tag
+   PASS: tag replacement releases the old tag
+   PASS: tag replacement is kept in history
+   PASS: tag replacement is audited
+   PASS: tag unassigned
+   PASS: an unassigned tag is treated as unknown
+== 30_verification_read_only.sql: 9 passed
+   PASS: 14 status A: no activity
+   PASS: 14 status B: checked in without check-out (HH:mm in Europe/Amsterdam)
+   PASS: 15 verification does not create, update or delete any record
+   PASS: 15 verification function is declared STABLE (the database refuses writes inside it)
+   PASS: 16 both daily sessions are returned
+   PASS: 16 second session shows check-out time 17:30
+   PASS: 16 status C: completed sessions
+   PASS: verification of an unknown tag reports that no employee is linked
+   PASS: verification right after a check-in is not blocked by the interval rule
+== 40_missing_checkout.sql: 28 passed
+   PASS: 17 an open session is not flagged before the configured limit (15h59m)
+   PASS: 17 session still open within the limit
+   PASS: 17 session flagged as incomplete at the 16-hour limit
+   PASS: 17 status is INCOMPLETE
+   PASS: 17 detection is idempotent
+   PASS: 18 exact automatic English note is generated
+   PASS: 19 no check-out timestamp invented
+   PASS: 19 no false CHECK_OUT event created
+   PASS: 17 original check-in timestamp preserved
+   PASS: 20 incomplete session appears in the report with no worked hours
+   PASS: next scan after an incomplete session is a new CHECK_IN
+   PASS: a scan 24h after an unclosed check-in starts a new session
+   PASS: the stale session was flagged INCOMPLETE with the note instead of being closed
+   PASS: device accounts cannot correct attendance
+   PASS: correction before check-in is rejected
+   PASS: correction requires a reason
+   PASS: correction overlapping the next session is rejected
+   PASS: 21 session status is CORRECTED
+   PASS: 21 correction records who, when, original and updated values
+   PASS: 21 correction is in the audit log
+   PASS: 22 automatic note preserved after correction
+   PASS: 22 automatic note cannot be edited
+   PASS: 21 corrected session counts 8h30m
+   PASS: 22 report still shows the session had a missing check-out
+   PASS: incomplete session can be resolved without inventing a time
+   PASS: resolved-without-check-out session has no worked hours
+   PASS: with a 20-hour limit a session open for 19 hours is not flagged
+   PASS: with a 20-hour limit both sessions are flagged after 20 hours
+== 50_admin_attendance.sql: 13 passed
+   PASS: 23 Register My Check-In works
+   PASS: 25 second check-in while checked in is rejected
+   PASS: 25 check-out within the minimum interval is ignored
+   PASS: 24 Register My Check-Out works
+   PASS: 25 check-out without an open session is rejected
+   PASS: 29 retried administrator event is not duplicated
+   PASS: 25 exactly one session for the administrator
+   PASS: 23 source recorded as ADMIN_SELF
+   PASS: 23 administrator attendance appears in the same report
+   PASS: device account cannot register administrator attendance
+   PASS: manual check-in for another employee
+   PASS: manual attendance requires a reason
+   PASS: manual attendance is audited
+== 60_time_handling.sql: 11 passed
+   PASS: 33 default time zone is Europe/Amsterdam
+   PASS: 33 summer time: 06:15 UTC is 08:15 in Amsterdam (UTC+2)
+   PASS: 33 winter time: 07:15 UTC is 08:15 in Amsterdam (UTC+1)
+   PASS: 34 DST start: 01:30 to 03:30 local is counted as 60 minutes
+   PASS: 34 DST start: check-out displayed as 03:30
+   PASS: 34 DST end: 01:30 to 02:30 (after fall back) is counted as 120 minutes
+   PASS: 35 overnight session is reported on the check-in date
+   PASS: 35 overnight session duration is 8 hours
+   PASS: 35 22:30 UTC on 10 May is already 11 May in Amsterdam
+   PASS: 35 the overnight session is not listed as a new session on the next day
+   PASS: scan timestamps far in the future are rejected
+== 70_security_rls.sql: 27 passed
+   PASS: anon cannot read employees
+   PASS: anon cannot read attendance
+   PASS: anon cannot submit scans
+   PASS: anon cannot verify attendance
+   PASS: user without role sees no employees (RLS)
+   PASS: user without role sees no attendance (RLS)
+   PASS: user without role cannot submit scans
+   PASS: user cannot grant themselves the ADMIN role
+   PASS: device can read employees
+   PASS: device cannot read audit logs (RLS)
+   PASS: device cannot insert attendance events directly
+   PASS: device cannot modify attendance sessions directly
+   PASS: device cannot modify employees directly
+   PASS: device cannot create employees
+   PASS: device cannot assign tags
+   PASS: device cannot change settings
+   PASS: internal state machine function cannot be called by clients
+   PASS: admin can read audit logs
+   PASS: even administrators cannot edit sessions without the audited correction function
+   PASS: administrators cannot delete audit logs
+   PASS: settings are validated
+   PASS: time zone setting is validated
+   PASS: settings changes are audited
+   PASS: audit log entries are immutable
+   PASS: attendance events are immutable
+   PASS: RLS is enabled on every public table
+   PASS: no SECURITY DEFINER function is executable by anon
+
+Database tests: 133 assertions passed, 0 file(s) failed.

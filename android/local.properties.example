@@ -1,0 +1,5 @@
+# Path to your Android SDK (Android Studio writes this automatically).
+sdk.dir=C\:\\Users\\YOUR_USER\\AppData\\Local\\Android\\Sdk
+# Optional: pre-fill the backend on the setup screen. Public anon key ONLY.
+# supabase.url=https://YOUR-PROJECT-REF.supabase.co
+# supabase.anonKey=YOUR-PUBLIC-ANON-KEY

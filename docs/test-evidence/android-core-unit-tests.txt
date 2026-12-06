@@ -1,0 +1,69 @@
+> Task :checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :compileKotlin
+> Task :compileJava NO-SOURCE
+> Task :processResources NO-SOURCE
+> Task :classes UP-TO-DATE
+> Task :jar
+> Task :compileTestKotlin
+> Task :compileTestJava NO-SOURCE
+> Task :processTestResources NO-SOURCE
+> Task :testClasses UP-TO-DATE
+
+> Task :test
+
+AttendanceRulesTest > 25 explicit check-out without open session is rejected PASSED
+
+AttendanceRulesTest > 01 first scan registers CHECK_IN PASSED
+
+AttendanceRulesTest > 03 second scan at exactly 5 minutes registers CHECK_OUT PASSED
+
+AttendanceRulesTest > 18 exact missing check-out note PASSED
+
+AttendanceRulesTest > 17 session just inside the limit is not flagged PASSED
+
+AttendanceRulesTest > 25 explicit check-out too early is ignored PASSED
+
+AttendanceRulesTest > 31 out of order scan is rejected PASSED
+
+AttendanceRulesTest > 08 explicit check-in while open is rejected PASSED
+
+AttendanceRulesTest > 02 second scan before 5 minutes is ignored PASSED
+
+AttendanceRulesTest > 19 incomplete sessions have no worked minutes PASSED
+
+AttendanceRulesTest > 17 stale open session is flagged and the scan starts a new session PASSED
+
+AttendanceRulesTest > 05 scan after check-out starts a new session PASSED
+
+AttendanceRulesTest > 06 configurable interval PASSED
+
+AttendanceRulesTest > 04 second scan after 5 minutes registers CHECK_OUT PASSED
+
+StatusAndSyncTest > 20 incomplete session shows the note and no invented time PASSED
+
+StatusAndSyncTest > 14 status A no activity PASSED
+
+StatusAndSyncTest > 29 identical server result is not a conflict PASSED
+
+StatusAndSyncTest > 31 server rejection removes the optimistic local session and records a conflict PASSED
+
+StatusAndSyncTest > 31 server check-out instead of local check-in PASSED
+
+StatusAndSyncTest > 16 status C with multiple sessions PASSED
+
+StatusAndSyncTest > 14 status B checked in PASSED
+
+TimeAndTagTest > NTAG215 UID conversion and normalisation PASSED
+
+TimeAndTagTest > 34 DST spring forward PASSED
+
+TimeAndTagTest > English date formatting PASSED
+
+TimeAndTagTest > 35 midnight belongs to the local day PASSED
+
+TimeAndTagTest > 34 DST fall back PASSED
+
+TimeAndTagTest > 33 Europe Amsterdam is the default zone PASSED
+
+BUILD SUCCESSFUL in 4s
+4 actionable tasks: 4 executed
